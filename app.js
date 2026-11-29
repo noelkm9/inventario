@@ -208,7 +208,8 @@ async function entradaInventario() {
         "ENTRADA",
         codigo.value.trim(),
         descripcion.value.trim(),
-        Number(cantidad.value)
+        Number(cantidad.value),
+        ""
     );
 
     limpiarFormulario();
@@ -280,7 +281,8 @@ async function salidaInventario() {
         "SALIDA",
         producto.codigo,
         producto.descripcion,
-        Number(cantidad.value)
+        Number(cantidad.value),
+        ubicacionUso.value.trim()
     );
 
     limpiarFormulario();
@@ -295,7 +297,8 @@ async function registrarMovimiento(
     tipo,
     codigo,
     descripcion,
-    cantidad
+    cantidad,
+    ubicacion
 ) {
 
     await addDoc(
@@ -312,6 +315,8 @@ async function registrarMovimiento(
             descripcion,
 
             cantidad,
+
+            ubicacion,
 
             usuario:
                 auth.currentUser.email
