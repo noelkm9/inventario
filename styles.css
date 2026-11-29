@@ -233,3 +233,16 @@ h2{
     color:#dc3545;
     font-weight:bold;
 }
+.btnEliminar{
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btnEliminar:hover{
+    background:#b02a37;
+}
