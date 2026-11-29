@@ -177,8 +177,6 @@ async function entradaInventario() {
             auth.currentUser.email
 
     });
-
-}
     
     } else {
 
