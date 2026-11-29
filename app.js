@@ -42,6 +42,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const ADMIN_EMAIL = "leokum36@gmail.com";
 
 // ==========================
 // ELEMENTOS HTML
@@ -141,7 +142,6 @@ async function entradaInventario() {
 
     if (
         codigo.value.trim() === "" ||
-        descripcion.value.trim() === "" ||
         cantidad.value.trim() === ""
     ) {
         alert("Complete todos los campos");
@@ -156,24 +156,30 @@ async function entradaInventario() {
 
     const productoDB = await getDoc(refProducto);
 
-    if (productoDB.exists()) {
+  if (productoDB.exists()) {
 
-        const producto = productoDB.data();
+    const producto = productoDB.data();
 
-        await updateDoc(refProducto, {
+    await updateDoc(refProducto, {
 
-            cantidad:
-                producto.cantidad +
-                Number(cantidad.value),
+        descripcion:
+            descripcion.value.trim() ||
+            producto.descripcion,
 
-            fecha:
-                new Date().toLocaleString(),
+        cantidad:
+            producto.cantidad +
+            Number(cantidad.value),
 
-            usuario:
-                auth.currentUser.email
+        fecha:
+            new Date().toLocaleString(),
 
-        });
+        usuario:
+            auth.currentUser.email
 
+    });
+
+}
+    
     } else {
 
         await setDoc(refProducto, {
@@ -347,16 +353,26 @@ function escucharInventario() {
                     clase = "stock-bajo";
 
                 }
+const botonEliminar =
+    auth.currentUser.email === ADMIN_EMAIL
+        ? `<button
+              class="btnEliminar"
+              onclick="eliminarProducto('${p.codigo}')">
+              Eliminar
+           </button>`
+        : "";
 
-                tablaInventario.innerHTML += `
-                <tr class="${clase}">
-                    <td>${p.codigo}</td>
-                    <td>${p.descripcion}</td>
-                    <td>${p.cantidad}</td>
-                    <td>${p.fecha}</td>
-                    <td>${p.usuario}</td>
-                </tr>
-                `;
+tablaInventario.innerHTML += `
+<tr class="${clase}">
+    <td>${p.codigo}</td>
+    <td>${p.descripcion || ""}</td>
+    <td>${p.cantidad}</td>
+    <td>${p.fecha}</td>
+    <td>${p.usuario}</td>
+    <td>${botonEliminar}</td>
+</tr>
+`;
+                
 
             });
 
@@ -406,7 +422,27 @@ function escucharHistorial() {
     });
 
 }
+async function eliminarProducto(codigoProducto) {
 
+    if (auth.currentUser.email !== ADMIN_EMAIL) {
+        alert("No tienes permiso para eliminar productos");
+        return;
+    }
+
+    const confirmar = confirm(
+        "¿Deseas eliminar este producto?"
+    );
+
+    if (!confirmar) return;
+
+    await deleteDoc(
+        doc(db, "inventario", codigoProducto)
+    );
+
+    alert("Producto eliminado");
+}
+
+window.eliminarProducto = eliminarProducto;
 // ==========================
 // BUSCADOR
 // ==========================
