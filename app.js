@@ -419,6 +419,7 @@ function escucharHistorial() {
                 <td>${m.codigo}</td>
                 <td>${m.descripcion}</td>
                 <td>${m.cantidad}</td>
+                <td>${m.ubicacion || ""}</td>
                 <td>${m.usuario}</td>
             </tr>
             `;
