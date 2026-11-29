@@ -67,6 +67,8 @@ const buscador = document.getElementById("buscar");
 const codigo = document.getElementById("codigo");
 const descripcion = document.getElementById("descripcion");
 const cantidad = document.getElementById("cantidad");
+const ubicacionUso =
+    document.getElementById("ubicacionUso");
 
 const btnEntrada = document.getElementById("btnEntrada");
 const btnSalida = document.getElementById("btnSalida");
