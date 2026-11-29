@@ -537,6 +537,6 @@ function limpiarFormulario() {
     codigo.value = "";
     descripcion.value = "";
     cantidad.value = "";
-    ubicacionUso.value="";
+    ubicacionUso.value = "";
 
 }
