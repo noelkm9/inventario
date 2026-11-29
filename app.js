@@ -177,8 +177,9 @@ async function entradaInventario() {
             auth.currentUser.email
 
     });
-    
-    } else {
+
+      
+  } else {
 
         await setDoc(refProducto, {
 
