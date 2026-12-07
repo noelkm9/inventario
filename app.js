@@ -378,6 +378,7 @@ const botonEliminar =
 tablaInventario.innerHTML += `
 <tr class="${clase}">
     <td>${p.codigo}</td>
+    <td>${p.ubicacion || ""}</td>
     <td>${p.descripcion || ""}</td>
     <td>${p.cantidad}</td>
     <td>${p.fecha}</td>
@@ -508,6 +509,8 @@ async function exportarCSV() {
         snapshot.forEach((doc) => {
             datos.push({
                 Codigo: doc.data().codigo || "",
+                Ubicacion:
+    doc.data().ubicacion || "",
                 Descripcion: doc.data().descripcion || "",
                 Cantidad: doc.data().cantidad || "",
                 Fecha: doc.data().fecha || "",
