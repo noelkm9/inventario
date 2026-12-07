@@ -65,6 +65,8 @@ const usuarioActual = document.getElementById("usuarioActual");
 const buscador = document.getElementById("buscar");
 
 const codigo = document.getElementById("codigo");
+const ubicacion =
+    document.getElementById("ubicacion");
 const descripcion = document.getElementById("descripcion");
 const cantidad = document.getElementById("cantidad");
 const ubicacionUso =
@@ -163,6 +165,9 @@ async function entradaInventario() {
     const producto = productoDB.data();
 
     await updateDoc(refProducto, {
+        ubicacion:
+    ubicacion.value.trim() ||
+    producto.ubicacion,
 
         descripcion:
             descripcion.value.trim() ||
@@ -187,6 +192,8 @@ async function entradaInventario() {
 
             codigo:
                 codigo.value.trim(),
+            ubicacion:
+    ubicacion.value.trim(),
 
             descripcion:
                 descripcion.value.trim(),
