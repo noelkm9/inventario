@@ -551,5 +551,6 @@ function limpiarFormulario() {
     descripcion.value = "";
     cantidad.value = "";
     equipo.value = "";
+    ubicacionUse.value = "";
 
 }
