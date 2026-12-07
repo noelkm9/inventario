@@ -64,9 +64,9 @@ const usuarioActual = document.getElementById("usuarioActual");
 
 const buscador = document.getElementById("buscar");
 
-const categoria = document.getElementById("categoria");
-const articulo =
-    document.getElementById("articulo");
+const codigo = document.getElementById("codigo");
+const ubicacion =
+    document.getElementById("ubicacion");
 const descripcion = document.getElementById("descripcion");
 const cantidad = document.getElementById("cantidad");
 const ubicacionUso =
@@ -145,7 +145,7 @@ btnEntrada.addEventListener("click", entradaInventario);
 async function entradaInventario() {
 
     if (
-        articulo.value.trim() === "" ||
+        codigo.value.trim() === "" ||
         cantidad.value.trim() === ""
     ) {
         alert("Complete todos los campos");
@@ -190,10 +190,10 @@ async function entradaInventario() {
 
         await setDoc(refProducto, {
 
-            categoria:
-                categoria.value.trim(),
-            articulo:
-    articulo.value.trim(),
+            codigo:
+                codigo.value.trim(),
+            ubicacion:
+    ubicacion.value.trim(),
 
             descripcion:
                 descripcion.value.trim(),
@@ -377,8 +377,8 @@ const botonEliminar =
 
 tablaInventario.innerHTML += `
 <tr class="${clase}">
-    <td>${p.categoria || ""}</td>
-    <td>${p.articulo || ""}</td>
+    <td>${p.codigo}</td>
+    <td>${p.ubicacion || ""}</td>
     <td>${p.descripcion || ""}</td>
     <td>${p.cantidad}</td>
     <td>${p.fecha}</td>
@@ -546,8 +546,8 @@ async function exportarCSV() {
 
 function limpiarFormulario() {
 
-    categoria.value = "";
-    articulo.value = "";
+    codigo.value = "";
+    ubicacion.value = "";
     descripcion.value = "";
     cantidad.value = "";
     ubicacionUso.value = "";
