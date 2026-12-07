@@ -547,6 +547,7 @@ async function exportarCSV() {
 function limpiarFormulario() {
 
     codigo.value = "";
+    ubicacion.value = "";
     descripcion.value = "";
     cantidad.value = "";
     ubicacionUso.value = "";
