@@ -489,44 +489,46 @@ btnExportar.addEventListener(
     "click",
     exportarCSV
 );
-
 async function exportarCSV() {
+    try {
 
-    const snapshot =
-        await getDocs(
+        const snapshot = await getDocs(
             collection(db, "inventario")
         );
 
-    let csv =
-        "Codigo,Descripcion,Cantidad,Fecha,Usuario\n";
+        const datos = [];
 
-    snapshot.forEach((doc) => {
+        snapshot.forEach((doc) => {
+            datos.push({
+                Codigo: doc.data().codigo || "",
+                Descripcion: doc.data().descripcion || "",
+                Cantidad: doc.data().cantidad || "",
+                Fecha: doc.data().fecha || "",
+                Usuario: doc.data().usuario || ""
+            });
+        });
 
-        const p = doc.data();
+        const hoja = XLSX.utils.json_to_sheet(datos);
 
-        csv +=
-            `"${p.codigo}","${p.descripcion}","${p.cantidad}","${p.fecha}","${p.usuario}"\n`;
+        const libro = XLSX.utils.book_new();
 
-    });
-
-    const blob =
-        new Blob(
-            [csv],
-            { type: "text/csv" }
+        XLSX.utils.book_append_sheet(
+            libro,
+            hoja,
+            "Inventario"
         );
 
-    const enlace =
-        document.createElement("a");
+        XLSX.writeFile(
+            libro,
+            "Inventario.xlsx"
+        );
 
-    enlace.href =
-        URL.createObjectURL(blob);
-
-    enlace.download =
-        "Inventario.csv";
-
-    enlace.click();
-
+    } catch (error) {
+        console.error(error);
+        alert("Error al exportar Excel");
+    }
 }
+
 
 // ==========================
 // LIMPIAR FORMULARIO
