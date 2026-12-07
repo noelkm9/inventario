@@ -550,6 +550,6 @@ function limpiarFormulario() {
     ubicacion.value = "";
     descripcion.value = "";
     cantidad.value = "";
-    ubicacionUso.value = "";
+    
 
 }
