@@ -4,11 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventario Compartido</title>
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <!-- LOGIN -->
+
     <div id="loginContainer" class="card">
 
         <h1>📦 Inventario Compartido</h1>
@@ -30,6 +33,7 @@
     </div>
 
     <!-- APP -->
+
     <div id="appContainer" style="display:none;">
 
         <header>
@@ -49,6 +53,7 @@
         </header>
 
         <!-- DASHBOARD -->
+
         <section class="dashboard">
 
             <div class="dashboardCard">
@@ -64,12 +69,17 @@
         </section>
 
         <!-- FORMULARIO -->
+
         <section class="card">
 
             <input
                 type="text"
                 id="codigo"
                 placeholder="Código">
+            <input
+    type="text"
+    id="ubicacion"
+    placeholder="Ubicación (E1-C01)">
 
             <input
                 type="text"
@@ -80,7 +90,6 @@
                 type="number"
                 id="cantidad"
                 placeholder="Cantidad">
-
             <input
                 type="text"
                 id="ubicacionUso"
@@ -101,6 +110,7 @@
         </section>
 
         <!-- BUSCADOR -->
+
         <section class="card">
 
             <input
@@ -111,6 +121,7 @@
         </section>
 
         <!-- TABLA -->
+
         <section class="card">
 
             <table>
@@ -119,6 +130,7 @@
 
                     <tr>
                         <th>Código</th>
+                        <th>ubicacion</th>
                         <th>Descripción</th>
                         <th>Cantidad</th>
                         <th>Último Movimiento</th>
@@ -137,6 +149,7 @@
         </section>
 
         <!-- HISTORIAL -->
+
         <section class="card">
 
             <h2>Historial de Movimientos</h2>
@@ -144,7 +157,6 @@
             <table>
 
                 <thead>
-
                     <tr>
                         <th>Fecha</th>
                         <th>Tipo</th>
@@ -154,7 +166,6 @@
                         <th>Donde se utilizo</th>
                         <th>Usuario</th>
                     </tr>
-
                 </thead>
 
                 <tbody id="tablaHistorial">
@@ -169,7 +180,7 @@
 
     <script type="module" src="app.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
 </body>
 </html>
