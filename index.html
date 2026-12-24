@@ -5,7 +5,7 @@
 <link rel="apple-touch-icon" href="jpeg.jpg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventario Compartido</title>
+    <title>NC SOLUTIONS</title>
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,7 +16,7 @@
 
     <div id="loginContainer" class="card">
 
-        <h1>📦 Inventario Compartido</h1>
+        <h1>📦 NC SOLUTIONS</h1>
 
         <input
             type="email"
@@ -40,7 +40,7 @@
 
         <header>
 
-            <h1>📦 Control de Inventario</h1>
+            <h1>📦 NC SOLUTIONS</h1>
 
             <div>
 
@@ -77,11 +77,18 @@
             <input
                 type="text"
                 id="codigo"
-                placeholder="Código">
-            <input
-    type="text"
-    id="ubicacion"
-    placeholder="Ubicación (E1-C01)">
+                placeholder="Nombre del producto">
+            
+   <select id="ubicacion">
+    <option value="">Seleccionar categoría</option>
+    <option value="Eléctrico">⚡ Eléctrico</option>
+    <option value="Hidráulico">💧 Hidráulico</option>
+    <option value="Neumático">💨 Neumático</option>
+    <option value="Mecánico">⚙️ Mecánico</option>
+    <option value="Herramientas">🔧 Herramientas</option>
+    <option value="Otros">📦 Otros</option>
+</select>
+
 
             <input
                 type="text"
@@ -131,8 +138,8 @@
                 <thead>
 
                     <tr>
-                        <th>Código</th>
-                        <th>ubicacion</th>
+                        <th>nombre del producto</th>
+                        <th>categoria</th>
                         <th>Descripción</th>
                         <th>Cantidad</th>
                         <th>Último Movimiento</th>
@@ -162,7 +169,8 @@
                     <tr>
                         <th>Fecha</th>
                         <th>Tipo</th>
-                        <th>Código</th>
+                        <th>categoria</th>
+                        <th>nombre del producto</th>
                         <th>Descripción</th>
                         <th>Cantidad</th>
                         <th>Donde se utilizo</th>
